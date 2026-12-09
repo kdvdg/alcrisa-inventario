@@ -4,11 +4,15 @@ Demo de un sistema de inventario para **ALCRISA S.A.S.**, empresa de alquiler, v
 
 > Demo con datos de ejemplo. Los mensajes de correo y WhatsApp y la cámara con IA son simulados.
 
+## Identidad
+
+Usa los colores del portafolio de ALCRISA (azul #003b8d, celeste #44a8db / #88c2e9, amarillo #ffdd32), el logo y a **PALCRI**, la mascota, que guía el registro paso a paso. Las imágenes están en `assets/`.
+
 ## Módulos
 
 - **Panel del dueño:** quién tiene qué en este momento, préstamos vencidos, ítems bajo el stock mínimo, salidas de los últimos 7 días y actividad reciente.
 - **Inventario:** equipos, herramientas, repuestos y consumibles, con búsqueda, filtros, ubicación y stock mínimo.
-- **Registrar movimiento:** salida, préstamo, devolución y entrada. Funciona con lector de código de barras (USB/Bluetooth en modo teclado). El historial se puede copiar como CSV.
+- **Registrar:** asistente de tres pasos (qué vas a hacer, qué equipo, quién lo lleva y cuándo vuelve) con PALCRI indicando qué falta. Funciona con lector de código de barras (USB/Bluetooth en modo teclado). El historial se puede copiar para Excel.
 - **Préstamos y salidas:** activos, vencidos y devueltos, con recordatorio por WhatsApp al empleado.
 - **Cámara IA (simulada):** detecta qué saca cada empleado y lo cruza con los movimientos escaneados. Si algo sale sin registro, genera una alerta.
 - **Códigos de barras:** etiquetas Code 128 por ítem y generador de código libre.
