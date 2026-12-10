@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ALCRISA · Control de almacén</title>
 <meta name="claude:search" content="Demo de sistema de inventario y almacén para una empresa de alquiler de equipos electromecánicos, con su mascota guiando al usuario. Registra salidas, préstamos, devoluciones y entradas paso a paso escaneando códigos de barras, genera etiquetas Code 128, muestra un panel para el dueño con quién tiene cada equipo, simula alertas por correo y WhatsApp, arma cotizaciones automáticas que el personal aprueba antes de enviar y una cámara con IA que detecta retiros sin registrar. Parecido a un WMS o software de control de herramientas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,6 +21,8 @@ h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:19px}
 .band{padding:clamp(18px,3vw,36px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 .scroll{overflow-x:auto}.mut{color:var(--mut)}.sm{font-size:14px}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){.band{padding:16px 14px}h2{font-size:26px}.head{margin-bottom:14px}.tools>*{flex:1 1 100%}.tools .btn{flex:1 1 auto}
+  .hs{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.hs::-webkit-scrollbar{display:none}.hs>*{flex:none}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:7.5em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -38,8 +40,25 @@ h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:19px}
 nav{display:flex;gap:2px;padding:0 max(4vw,16px);max-width:1240px;margin:0 auto;overflow-x:auto}
 nav a{flex:none;color:#d8e8f7;text-decoration:none;padding:0 14px;font-weight:700;min-height:50px;display:flex;align-items:center;gap:7px;border-bottom:4px solid transparent}
 nav a:hover{color:#fff;background:rgba(255,255,255,.07)}nav a.on{color:#fff;border-bottom-color:var(--yel)}
-nav a:focus-visible{outline:3px solid var(--yel);outline-offset:-3px}
+nav a:focus-visible,.morebtn:focus-visible{outline:3px solid var(--yel);outline-offset:-3px}
+nav svg{width:18px;height:18px;flex:none}nav i{font-style:normal}.ls{display:none}
+.morebtn,.msheet{display:none}
 .badge{background:var(--yel);color:var(--navy);border-radius:99px;font-size:12px;padding:0 7px;line-height:20px;font-weight:800}
+@media(max-width:700px){
+  .top{padding:max(8px,env(safe-area-inset-top)) 14px 8px;gap:10px;flex-wrap:nowrap}.top img{height:38px;width:auto}.top .tl{padding-left:10px}.top .tl b{font-size:16px}.top .tl span{display:none}.pill{font-size:11px;padding:3px 10px}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .navb{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:20;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 14px rgba(0,30,80,.25)}
+  nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0;gap:0;overflow:visible}
+  nav a.nx{display:none}
+  nav a,.morebtn{flex-direction:column;justify-content:center;gap:2px;min-height:62px;padding:6px 2px;font:700 11.5px/1.15 Nunito,sans-serif;border-bottom:0;border-top:3px solid transparent;position:relative;text-align:center;color:#cfe2f5}
+  nav a.on,.morebtn.on{border-top-color:var(--yel);color:#fff;background:rgba(255,255,255,.08)}
+  nav svg{width:23px;height:23px}.lf{display:none}.ls{display:inline}
+  nav .badge{position:absolute;top:5px;left:calc(50% + 5px);font-size:11px;line-height:17px;padding:0 5px}
+  .morebtn{display:flex;align-items:center;background:none;cursor:pointer}
+  .msheet:not([hidden]){display:grid;position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(0,30,80,.35);padding:8px;z-index:21;gap:2px}
+  .msheet a{display:flex;align-items:center;gap:12px;padding:12px;min-height:54px;border-radius:12px;color:var(--navy);font-weight:700;text-decoration:none}
+  .msheet a.on{background:var(--skyl)}.msheet svg{width:22px;height:22px}.msheet .badge{margin-left:auto}
+}
 </style>
 <header>
   <div class="bar0"><div class="top">
@@ -48,12 +67,23 @@ nav a:focus-visible{outline:3px solid var(--yel);outline-offset:-3px}
     <span class="pill">Demo · datos de ejemplo</span>
   </div></div>
   <div class="navb"><nav id="nav" aria-label="Secciones">
-    <a href="#panel">Inicio</a><a href="#movimientos">Registrar</a><a href="#cotizaciones">Cotizaciones <span class="badge" id="bCot" hidden></span></a><a href="#prestamos">¿Quién tiene qué? <span class="badge" id="bVen" hidden></span></a><a href="#inventario">Inventario</a><a href="#camara">Cámara <span class="badge" id="bCam" hidden></span></a><a href="#etiquetas">Etiquetas</a><a href="#notificaciones">Avisos <span class="badge" id="bNot" hidden></span></a>
+    <a href="#panel" class="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span>Inicio</span></a><a href="#movimientos" class="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M17 8v8"/></svg><span>Registrar</span></a><a href="#cotizaciones" class="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l4 4v16H6z"/><path d="M14 2v5h5M12 11v7M14 12.5c-.5-.8-3.5-1-3.5.5s3.5 1 3.5 2.5-3 1.3-3.5.5"/></svg><span><i class="lf">Cotizaciones</i><i class="ls">Cotizar</i></span><span class="badge" id="bCot" hidden></span></a><a href="#prestamos" class="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h13M17 12l4 4-4 4M21 16H8"/></svg><span><i class="lf">¿Quién tiene qué?</i><i class="ls">Préstamos</i></span><span class="badge" id="bVen" hidden></span></a><a href="#inventario" class="nx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><span>Inventario</span></a><a href="#camara" class="nx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h13v10H3zM16 11l5-3v8l-5-3"/></svg><span>Cámara</span><span class="badge" id="bCam" hidden></span></a><a href="#etiquetas" class="nx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Etiquetas</span></a><a href="#notificaciones" class="nx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><span>Avisos</span><span class="badge" id="bNot" hidden></span></a><button type="button" class="morebtn" id="moreBtn" aria-expanded="false" aria-controls="msheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Más</span><span class="badge" id="bMore" hidden></span></button>
   </nav></div>
+  <div class="msheet" id="msheet" hidden><a href="#inventario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>Inventario</a><a href="#camara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h13v10H3zM16 11l5-3v8l-5-3"/></svg>Cámara del almacén<span class="badge" id="bCam2" hidden></span></a><a href="#etiquetas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Etiquetas y códigos</a><a href="#notificaciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg>Avisos al dueño<span class="badge" id="bNot2" hidden></span></a></div>
 </header>
 
 <style>
 main section{display:none}main section.on{display:block}
+@media(max-width:700px){
+  .it thead,.lt thead{display:none}.it,.lt{font-size:15px}
+  .it tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n e" "c a" "l l";gap:2px 10px;padding:12px 2px;border-bottom:1px solid var(--line)}
+  .it td{border:0;padding:0}.it .n{grid-area:n}.it .e{grid-area:e;justify-self:end}.it .c{grid-area:c;color:var(--mut)}.it .a{grid-area:a;font-weight:700}.it .l{grid-area:l;font-size:14px;color:var(--mut)}.it .k,.it .t{display:none}
+  .it .a::before{content:"Disponible ";font-weight:600;color:var(--mut);font-size:13px}.it .l::before{content:"Ubicación: "}
+  .lt tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"i s" "w w" "x x" "d d" "a a";gap:3px 10px;padding:14px 2px;border-bottom:1px solid var(--line)}
+  .lt td{border:0;padding:0}.lt .i{grid-area:i}.lt .s{grid-area:s;justify-self:end}.lt .w{grid-area:w}.lt .ds{grid-area:x;color:var(--mut);font-size:14px}.lt .d{grid-area:d}.lt .a{grid-area:a;display:flex;gap:8px;margin-top:6px}.lt .a .btn{flex:1}.lt .o{display:none}
+  .lt .w::before{content:"Lo tiene: ";color:var(--mut)}.lt .d::before{content:"Debe volver: ";color:var(--mut)}.lt .d br{display:none}.lt .d .sm{margin-left:6px}
+  .box.scroll{padding:6px 14px}
+}
 .head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .head p{margin:4px 0 0}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--sh)}
@@ -85,7 +115,9 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--skyl)}
 .hero .bub{z-index:1;color:var(--ink);align-self:center;margin-bottom:22px;max-width:680px}
 .hero .bub::before{content:"";position:absolute;left:-12px;bottom:26px;width:20px;height:20px;background:#fff;border-left:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg)}
 .hero h2{font-size:clamp(22px,3vw,30px)}.hero p{margin:6px 0 0;font-size:17px}
-@media(max-width:600px){.hero{grid-template-columns:110px minmax(0,1fr);padding:16px 16px 0}.hero img{width:110px}.hero .bub::before{display:none}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr);padding:16px 16px 0;gap:0;min-height:0}.hero .bub{order:-1;margin-bottom:14px}.hero img{width:92px}.hero p{font-size:16px}
+  .hero .bub::before{left:34px;bottom:-12px;border-left:0;border-right:2px solid var(--navy)}
+  #panel .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#panel .kpi{grid-template-columns:minmax(0,1fr);padding:12px}#panel .kpi .i{grid-row:auto;width:36px;height:36px}#panel .kpi .i svg{width:20px;height:20px}#panel .kpi b{font-size:26px}#panel .kpi span{font-size:13px}#panel .kpi:last-child{grid-column:1/-1}}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:20px}
 .kpi{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:var(--sh);border:1px solid var(--line);display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:center}
 .kpi .i{grid-row:span 2;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--skyl);color:var(--navy)}
@@ -158,6 +190,13 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--skyl)}
 .stepper button{width:50px;height:50px;border:0;background:var(--skyl);font:700 22px Poppins,sans-serif;color:var(--navy);cursor:pointer}
 .stepper output{min-width:70px;text-align:center;font:700 22px Poppins,sans-serif}
 aside.guide{position:sticky;top:66px}
+@media(max-width:960px){aside.guide{top:auto;bottom:10px;z-index:4;background:#fff;border:2px solid var(--navy);border-radius:18px;padding:10px 12px;box-shadow:0 -6px 24px rgba(0,59,141,.18);display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 10px;align-items:center}
+  aside.guide .pg{display:contents}aside.guide .pg img{width:52px}aside.guide .pg .bub{border:0;padding:0;margin:0;font-size:14px;line-height:1.35}aside.guide .pg .bub::after{display:none}
+  aside.guide .sum{grid-column:1/-1;border:0;padding:0;box-shadow:none;background:none}aside.guide .sum h3,aside.guide .sum dl,aside.guide #sumN{display:none}aside.guide .sum .btn.go{min-height:50px}aside.guide .err{margin:4px 0 0;min-height:0}aside.guide .err:empty{display:none}}
+@media(max-width:700px){aside.guide{bottom:calc(72px + env(safe-area-inset-bottom))}}
+@media(max-width:600px){.step{padding:14px;border-radius:16px}.act{min-height:0;padding:12px 10px}.act .ic{width:38px;height:38px}.act b{font-size:15px}.act span{font-size:13px}
+  .scanbox{grid-template-columns:minmax(0,1fr)}.scanbox input{font:600 16px Nunito,sans-serif;padding-left:48px}.tiles{grid-template-columns:minmax(0,1fr);max-height:none}
+  .hist li{grid-template-columns:36px minmax(0,1fr)}.hist .ic{width:36px;height:36px}.hist span.t{grid-column:2}}
 .pg{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:end;margin-bottom:-4px}
 .pg img{width:96px}.pg .bub{font-size:15px;margin-bottom:20px}
 .pg .bub::after{content:"";position:absolute;left:-10px;bottom:16px;width:16px;height:16px;background:#fff;border-left:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg)}
@@ -178,7 +217,7 @@ aside.guide{position:sticky;top:66px}
     <div>
       <div class="step" id="s1"><div class="sh"><span class="sn">1</span><h3>¿Qué vas a hacer?</h3></div><div class="acts" id="acts"></div></div>
       <div class="step lock" id="s2"><div class="sh"><span class="sn">2</span><h3 id="s2t">¿Qué equipo o material?</h3></div>
-        <div class="scanbox"><div class="in"><input id="scan" autocomplete="off" placeholder="Escanea el código o escribe el nombre" aria-label="Código o nombre"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M1 1v18M4 1v18M6 1v18M9 1v18M12 1v18M13 1v18M16 1v18M19 1v18M21 1v18" stroke="currentColor" stroke-width="1.6"/></svg></div><button type="button" class="btn" id="simScan">Probar lector</button></div>
+        <div class="scanbox"><div class="in"><input id="scan" autocomplete="off" placeholder="Escanea o escribe el nombre" aria-label="Código o nombre"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M1 1v18M4 1v18M6 1v18M9 1v18M12 1v18M13 1v18M16 1v18M19 1v18M21 1v18" stroke="currentColor" stroke-width="1.6"/></svg></div><button type="button" class="btn" id="simScan">Probar lector</button></div>
         <div class="tiles" id="tiles"></div></div>
       <div class="step lock" id="s3"><div class="sh"><span class="sn">3</span><h3 id="s3t">Detalles</h3></div><div id="det"></div></div>
     </div>
@@ -196,22 +235,23 @@ aside.guide{position:sticky;top:66px}
 
 <section id="prestamos">
   <div class="head"><div><h2>¿Quién tiene qué?</h2><p class="mut">Equipos y herramientas que deben volver al almacén.</p></div>
-    <div class="chips" id="lseg"><button type="button" class="chip on" data-f="act">Fuera del almacén</button><button type="button" class="chip" data-f="ven">Vencidos</button><button type="button" class="chip" data-f="dev">Ya devueltos</button></div></div>
-  <div class="box scroll"><table class="stack"><thead><tr><th>Equipo</th><th>Lo tiene</th><th>Destino</th><th>Salió</th><th>Debe volver</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="ltb"></tbody></table></div>
+    <div class="chips hs" id="lseg"><button type="button" class="chip on" data-f="act">Fuera del almacén</button><button type="button" class="chip" data-f="ven">Vencidos</button><button type="button" class="chip" data-f="dev">Ya devueltos</button></div></div>
+  <div class="box scroll"><table class="lt"><thead><tr><th>Equipo</th><th>Lo tiene</th><th>Destino</th><th>Salió</th><th>Debe volver</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="ltb"></tbody></table></div>
 </section>
 
 <section id="inventario">
   <div class="head"><div><h2>Inventario</h2><p class="mut">Toca una fila para editar el ítem y ver su código de barras.</p></div><button class="btn pri" id="newItem">Agregar ítem</button></div>
   <div class="tools"><input id="iq" type="search" placeholder="Buscar por código, nombre o ubicación"><select id="icat"></select><select id="ityp"><option value="">Todos los tipos</option><option value="e">Equipos</option><option value="h">Herramientas</option><option value="c">Consumibles y repuestos</option></select></div>
-  <div class="box scroll"><table class="stack"><thead><tr><th>Código</th><th>Ítem</th><th>Categoría</th><th>Ubicación</th><th class="num">Disponible</th><th class="num">Total</th><th>Estado</th></tr></thead><tbody id="itb"></tbody></table></div>
+  <div class="box scroll"><table class="it"><thead><tr><th>Código</th><th>Ítem</th><th>Categoría</th><th>Ubicación</th><th class="num">Disponible</th><th class="num">Total</th><th>Estado</th></tr></thead><tbody id="itb"></tbody></table></div>
 </section>
 
 <style>
 .cam{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
 @media(max-width:900px){.cam{grid-template-columns:minmax(0,1fr)}}
-.fig{position:relative;min-height:340px;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#1d2227}
+.fig{position:relative;width:100%;min-height:300px;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#1d2227}
 .fig>canvas{position:absolute;inset:0;width:100%;height:100%}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media(max-width:600px){.fig{min-height:0;border-radius:12px}.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctl .btn{font-size:14px;padding:8px 10px}}
 .ev{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px;max-height:520px;overflow:auto}
 .ev li{background:var(--card);border-radius:12px;padding:10px 12px;border-left:4px solid var(--ok)}.ev li.bad{border-color:var(--bad);background:#fff6f7}
 .file{position:relative}.file input{position:absolute;opacity:0;width:1px;height:1px}
@@ -267,7 +307,15 @@ aside.guide{position:sticky;top:66px}
 .cq{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:960px){.cq{grid-template-columns:minmax(0,1fr)}}
 .qside{position:sticky;top:66px;max-height:calc(100vh - 82px);overflow:auto;display:grid;gap:8px;padding:2px}
-@media(max-width:960px){.qside{position:static;max-height:none}}
+@media(max-width:960px){.qside{position:static;max-height:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,80%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}.qi{scroll-snap-align:start}}
+@media(max-width:600px){.qside{margin-inline:-14px;padding-inline:14px;scroll-padding-inline:14px}.paper{padding:14px;border-radius:10px}.ph img{height:44px}.ph .nb{text-align:start}.ph .nb b{font-size:19px}
+  .pinfo{grid-template-columns:repeat(2,minmax(0,1fr))}.qg{grid-template-columns:60px minmax(0,1fr)}.qg img{width:60px}.qg .bub{font-size:14px}
+  .qt thead{display:none}.qt tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 36px;gap:6px 8px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .qt td{display:block;border:0;padding:0;text-align:start}.qt td.d{grid-column:1/-1;font-weight:700;min-width:0}.qt td.r{grid-column:4;grid-row:2;align-self:end}
+  .qt td[data-h]::before{content:attr(data-h);display:block;font-size:12px;color:var(--mut);font-weight:700;margin-bottom:2px}
+  .qt td.s{grid-column:1/-1;text-align:right;font-weight:800;color:var(--navy)}.qt td.s::before{content:"Subtotal  ";font-weight:600;color:var(--mut)}
+  .apb{padding:12px;gap:8px}.apb .who2{flex:1 1 100%}.apb #qRej{flex:0 0 auto}.apb #qOk{flex:1 1 0;font-size:15px;min-height:50px;padding:6px 10px}}
+@media(max-width:700px){.apb{bottom:calc(76px + env(safe-area-inset-bottom))}}
 .qi{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px;text-align:start;cursor:pointer;font:inherit;color:var(--ink);display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 10px}
 .qi:hover{border-color:var(--blue)}.qi.on{border-color:var(--navy);background:var(--skyl)}
 .chn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;grid-row:span 3}.chn svg{width:22px;height:22px}
@@ -346,7 +394,7 @@ input.tg:checked{background:var(--navy)}input.tg:checked::before{transform:trans
       <div class="rl" id="rules"></div>
       <button class="btn sm" type="button" id="reset">Reiniciar datos del demo</button>
     </form>
-    <div><div class="chips" id="nf" style="margin-bottom:12px"></div><div class="out" id="out"></div><button class="btn" id="nMore" style="margin-top:12px;width:100%">Ver más avisos</button></div>
+    <div><div class="chips hs" id="nf" style="margin-bottom:12px"></div><div class="out" id="out"></div><button class="btn" id="nMore" style="margin-top:12px;width:100%">Ver más avisos</button></div>
   </div>
 </section>
 
@@ -358,6 +406,7 @@ dialog::backdrop{background:rgba(0,30,80,.45)}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .toast{position:fixed;right:16px;bottom:16px;left:16px;margin-left:auto;max-width:440px;background:var(--navy);color:#fff;border-left:6px solid var(--yel);border-radius:14px;padding:12px 16px;transform:translateY(160%);transition:transform .25s;z-index:9;display:flex;gap:10px;align-items:center;font-weight:600}
 .toast img{width:44px;flex:none}.toast.on{transform:none}
+@media(max-width:700px){.toast{bottom:calc(84px + env(safe-area-inset-bottom));right:10px;left:10px;font-size:15px}}
 </style>
 <dialog id="dlg"><form class="f" id="itf" method="dialog">
   <h3 id="dT">Nuevo ítem</h3>
@@ -561,10 +610,10 @@ function renderDet(){
   $('#s3t').textContent=W.type==='prestamo'?'¿Quién lo lleva y cuándo vuelve?':'¿Quién lo lleva y para dónde?';
   const recent=[...new Set(S.movs.filter(m=>m.dest&&(m.type==='salida'||m.type==='prestamo')).map(m=>m.dest).filter(x=>!/escaneado|cámara/i.test(x)))].slice(0,5);
   const ret=it.tipo!=='c',a=avail(it);
-  d.innerHTML=`<div class="q"><b>¿Quién lo lleva?</b><div class="chips">${S.emps.map(e=>`<button type="button" class="chip ${W.emp===e.id?'on':''}" data-emp="${e.id}"><span class="av">${esc(ini(e.name))}</span>${esc(e.name)}</button>`).join('')}</div></div>
+  d.innerHTML=`<div class="q"><b>¿Quién lo lleva?</b><div class="chips hs">${S.emps.map(e=>`<button type="button" class="chip ${W.emp===e.id?'on':''}" data-emp="${e.id}"><span class="av">${esc(ini(e.name))}</span>${esc(e.name)}</button>`).join('')}</div></div>
    ${a>1?stepper(a):''}
-   <div class="q"><b>${W.type==='prestamo'?'¿Dónde lo va a usar?':'¿Para qué obra o cliente?'}</b><input id="dest" value="${esc(W.dest)}" placeholder="${W.type==='prestamo'?'Taller base':'Alquiler, obra Mosquera'}"><div class="chips">${recent.map(r=>`<button type="button" class="chip ${W.dest===r?'on':''}" data-dest="${esc(r)}">${esc(r)}</button>`).join('')}</div></div>
-   ${ret?`<div class="q"><b>¿Cuándo vuelve?</b><div class="chips">${DUES().map(([k,t])=>`<button type="button" class="chip ${W.dueK===k?'on':''}" data-due="${k}">${t}</button>`).join('')}<button type="button" class="chip ${W.dueK==='otra'?'on':''}" data-due="otra">Otra fecha</button></div>${W.dueK==='otra'?`<input id="dueI" type="date" value="${W.due?new Date(W.due-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10):''}">`:''}</div>`:''}
+   <div class="q"><b>${W.type==='prestamo'?'¿Dónde lo va a usar?':'¿Para qué obra o cliente?'}</b><input id="dest" value="${esc(W.dest)}" placeholder="${W.type==='prestamo'?'Taller base':'Alquiler, obra Mosquera'}"><div class="chips hs">${recent.map(r=>`<button type="button" class="chip ${W.dest===r?'on':''}" data-dest="${esc(r)}">${esc(r)}</button>`).join('')}</div></div>
+   ${ret?`<div class="q"><b>¿Cuándo vuelve?</b><div class="chips hs">${DUES().map(([k,t])=>`<button type="button" class="chip ${W.dueK===k?'on':''}" data-due="${k}">${t}</button>`).join('')}<button type="button" class="chip ${W.dueK==='otra'?'on':''}" data-due="otra">Otra fecha</button></div>${W.dueK==='otra'?`<input id="dueI" type="date" value="${W.due?new Date(W.due-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10):''}">`:''}</div>`:''}
    <label>Nota (opcional)<input id="note" value="${esc(W.note)}" placeholder="Ej.: va con 2 mangueras"></label>`;
 }
 function renderSum(){
@@ -598,14 +647,14 @@ function renderLoans(){
   $$('#lseg .chip').forEach(b=>b.classList.toggle('on',b.dataset.f===lf));
   const L=S.loans.filter(l=>lf==='dev'?l.ret:lf==='ven'?!l.ret&&l.due<now():!l.ret).sort((a,b)=>lf==='dev'?b.ret-a.ret:a.due-b.due);
   $('#ltb').innerHTML=L.map(l=>{const it=item(l.item),E=emp(l.emp),[s,c]=lstate(l),txt=encodeURIComponent(`Hola ${E.name}, te escribe el almacén de ALCRISA: el ${it.name} que retiraste el ${fmt(l.out)} debía volver el ${fmt(l.due)}. ¿Nos confirmas cuándo lo devuelves?`);
-    return`<tr><td><b>${l.qty>1?l.qty+' × ':''}${esc(it.name)}</b><br><span class="code mut">${esc(it.id)}</span></td><td>${esc(E.name)}</td><td>${esc(l.dest)}</td><td>${fmt(l.out)}</td><td>${l.ret?fmt(l.ret):`${fmt(l.due)}<br><span class="sm" style="color:var(--${c})">${rel(l.due)}</span>`}</td><td><span class="st ${c}">${s}</span></td><td>${l.ret?'':`<button class="btn sm" data-ret="${l.id}">Devolver</button> <a class="btn sm" href="https://wa.me/${esc(E.ph)}?text=${txt}" target="_blank" rel="noopener">Recordar</a>`}</td></tr>`}).join('')||'<tr><td colspan="7" class="mut">Nada en esta lista.</td></tr>';
+    return`<tr><td class="i"><b>${l.qty>1?l.qty+' × ':''}${esc(it.name)}</b><br><span class="code mut">${esc(it.id)}</span></td><td class="w">${esc(E.name)}</td><td class="ds">${esc(l.dest)}</td><td class="o">${fmt(l.out)}</td><td class="d">${l.ret?fmt(l.ret):`${fmt(l.due)}<br><span class="sm" style="color:var(--${c});font-weight:700">${rel(l.due)}</span>`}</td><td class="s"><span class="st ${c}">${s}</span></td><td class="a">${l.ret?'':`<button class="btn sm" data-ret="${l.id}">Devolver</button> <a class="btn sm" href="https://wa.me/${esc(E.ph)}?text=${txt}" target="_blank" rel="noopener">Recordar</a>`}</td></tr>`}).join('')||'<tr><td colspan="7" class="mut">Nada en esta lista.</td></tr>';
 }
 /* ---------- Inventario ---------- */
 function renderInv(){
   const q=$('#iq').value.toLowerCase(),c=$('#icat').value,t=$('#ityp').value;
   const rows=S.items.filter(i=>(!c||i.cat===c)&&(!t||i.tipo===t)&&(!q||(i.id+' '+i.name+' '+i.loc).toLowerCase().includes(q)));
   $('#itb').innerHTML=rows.map(i=>{const a=avail(i),st=i.tipo==='c'?(i.qty<=i.min?['Bajo mínimo','warn']:['OK','ok']):(a===0?['Todo afuera','bad']:a<i.qty?['Parte afuera','warn']:['En almacén','ok']);
-    return`<tr class="click" data-id="${esc(i.id)}"><td class="code">${esc(i.id)}</td><td><b>${esc(i.name)}</b> <span class="mut sm">${TIPO[i.tipo]}</span></td><td>${esc(i.cat)}</td><td>${esc(i.loc)}</td><td class="num">${a} ${esc(i.unit)}</td><td class="num">${i.qty}</td><td><span class="st ${st[1]}">${st[0]}</span></td></tr>`}).join('')||'<tr><td colspan="7" class="mut">No hay ítems con ese filtro.</td></tr>';
+    return`<tr class="click" data-id="${esc(i.id)}"><td class="code c">${esc(i.id)}</td><td class="n"><b>${esc(i.name)}</b> <span class="mut sm">${TIPO[i.tipo]}</span></td><td class="k">${esc(i.cat)}</td><td class="l">${esc(i.loc)}</td><td class="num a">${a} ${esc(i.unit)}</td><td class="num t">${i.qty}</td><td class="e"><span class="st ${st[1]}">${st[0]}</span></td></tr>`}).join('')||'<tr><td colspan="7" class="mut">No hay ítems con ese filtro.</td></tr>';
 }
 /* ---------- Cámara ---------- */
 function renderCamList(){
@@ -642,8 +691,8 @@ function renderQuotes(){
   const q=S.quotes.find(x=>x.id===selQ),d=$('#qdet');if(!q){d.innerHTML='';return}
   const pend=q.status==='pend',T=qTot(q),via=q.ch==='wa'?'WhatsApp':'correo',to=q.ch==='wa'?'+'+q.phone:q.email;
   const pal=pend?['palcri-piensa','Leí el mensaje y armé esta cotización con las tarifas. Revisa cantidades y días, ajusta lo que haga falta y dale visto bueno. <b>No se envía nada sin tu aprobación.</b>']:q.status==='sent'?['palcri-feliz',`Enviada por ${via} a ${esc(q.contact)} ${ago(q.sentAt)}. La aprobó <b>${esc(q.ap)}</b>.`]:['palcri-piensa','Esta solicitud se descartó y no se le envió nada al cliente.'];
-  const rows=q.lines.map((l,i)=>pend?`<tr><td class="d">${esc(l.d)}</td><td><input type="number" min="1" value="${l.q}" data-l="${i}" data-f="q" aria-label="Cantidad"></td><td>${l.u==='día'?`<input type="number" min="1" value="${l.days}" data-l="${i}" data-f="days" aria-label="Días">`:'<span class="mut sm">'+esc(l.u)+'</span>'}</td><td><input type="number" min="0" step="1000" value="${l.p}" data-l="${i}" data-f="p" aria-label="Precio unitario"></td><td class="num" id="ls${i}">${cop(lineSub(l))}</td><td><button type="button" class="x" data-dl="${i}" aria-label="Quitar línea">×</button></td></tr>`
-    :`<tr><td class="d">${esc(l.d)}</td><td class="num">${l.q}</td><td class="num">${l.u==='día'?l.days+' días':esc(l.u)}</td><td class="num">${cop(l.p)}</td><td class="num">${cop(lineSub(l))}</td><td></td></tr>`).join('');
+  const rows=q.lines.map((l,i)=>pend?`<tr><td class="d">${esc(l.d)}</td><td class="c" data-h="Cant."><input type="number" min="1" value="${l.q}" data-l="${i}" data-f="q" aria-label="Cantidad"></td><td class="dy" data-h="Días">${l.u==='día'?`<input type="number" min="1" value="${l.days}" data-l="${i}" data-f="days" aria-label="Días">`:'<span class="mut sm">'+esc(l.u)+'</span>'}</td><td class="p" data-h="Valor unit."><input type="number" min="0" step="1000" value="${l.p}" data-l="${i}" data-f="p" aria-label="Precio unitario"></td><td class="num s" id="ls${i}">${cop(lineSub(l))}</td><td class="r"><button type="button" class="x" data-dl="${i}" aria-label="Quitar línea">×</button></td></tr>`
+    :`<tr><td class="d">${esc(l.d)}</td><td class="num c" data-h="Cant.">${l.q}</td><td class="num dy" data-h="Días">${l.u==='día'?l.days+' días':esc(l.u)}</td><td class="num p" data-h="Valor unit.">${cop(l.p)}</td><td class="num s">${cop(lineSub(l))}</td><td class="r"></td></tr>`).join('');
   const venc=new Date(q.t);venc.setDate(venc.getDate()+15);
   const waTxt=encodeURIComponent(`Hola ${q.contact}, le comparte ALCRISA S.A.S. la cotización ${q.num}: ${q.lines.map(l=>`${l.q} × ${l.d}${l.days?' ('+l.days+' días)':''}`).join('; ')}. Total con IVA: ${cop(T.t)}. Válida hasta ${venc.toLocaleDateString('es-CO')}. ¡Quedamos atentos!`);
   d.innerHTML=`<div class="inm"><span class="mut sm">${q.ch==='wa'?'WhatsApp':'Correo'} de <b>${esc(q.contact)}</b> · ${esc(q.client)} · ${ago(q.t)}</span><div class="${q.ch==='wa'?'wb':'mb'}">${esc(q.msg)}</div></div>
@@ -651,7 +700,7 @@ function renderQuotes(){
   <div class="paper">
     <div class="ph"><img src="assets/logo-alcrisa.png" alt="ALCRISA" width="80" height="58"><div class="nb"><b>Cotización ${esc(q.num)}</b><span>${new Date(q.t).toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})} · válida hasta ${venc.toLocaleDateString('es-CO',{day:'numeric',month:'long'})}</span></div></div>
     <div class="pinfo"><div><span>Cliente</span><b>${esc(q.client)}</b></div><div><span>Contacto</span><b>${esc(q.contact)}</b></div><div><span>${q.ch==='wa'?'WhatsApp':'Correo'}</span><b>${esc(to)}</b></div><div><span>Lugar del servicio</span><b>${esc(q.city)}</b></div></div>
-    <div class="scroll ql"><table class="stack"><thead><tr><th>Descripción</th><th class="num">Cant.</th><th class="num">Días</th><th class="num">Valor unitario</th><th class="num">Subtotal</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="ql"><table class="qt"><thead><tr><th>Descripción</th><th class="num">Cant.</th><th class="num">Días</th><th class="num">Valor unitario</th><th class="num">Subtotal</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
     ${pend?`<label style="margin-top:10px;max-width:420px">Agregar una línea<select id="qAdd"><option value="">Elegir de la tabla de tarifas…</option>${PRICE.map((p,i)=>`<option value="${i}">${esc(p[0])} · ${cop(p[2])}/${p[1]}</option>`).join('')}</select></label>`:''}
     <div class="tot"><div><span>Subtotal</span><b id="qS">${cop(T.s)}</b></div><div><span>IVA 19 %</span><b id="qI">${cop(T.iva)}</b></div><div class="g"><span>Total</span><span id="qT">${cop(T.t)}</span></div></div>
     <div class="cond"><p>Combustible y operador no incluidos salvo que aparezcan en la cotización. Forma de pago: 50 % para separar el equipo y el saldo contra entrega.</p><p>ALCRISA S.A.S. · Cra 123 # 13c-21, Parqueadero industrial El Dormilón, Int C7, Fontibón, Bogotá · 312 448 1890 · comercial@alcrisasas.com</p><p><b>Tarifas de ejemplo para el demo.</b></p></div>
@@ -668,13 +717,18 @@ const cur=()=>views[location.hash.slice(1)]?location.hash.slice(1):'panel';
 function renderAll(){
   const v=cur();$$('main section').forEach(s=>s.classList.toggle('on',s.id===v));$$('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+v));
   views[v]();drawBarcodes();
+  const xs=['inventario','camara','etiquetas','notificaciones'];$('#moreBtn').classList.toggle('on',xs.includes(v));$$('#msheet a').forEach(a=>a.classList.toggle('on',a.hash==='#'+v));
   const ven=active().filter(l=>l.due<now()).length,cam=S.cam.filter(c=>!c.matched&&!c.fixed).length,nr=S.notifs.filter(n=>!n.read).length;
-  [['#bVen',ven],['#bCam',cam],['#bNot',nr],['#bCot',S.quotes.filter(q=>q.status==='pend').length]].forEach(([s,n])=>{$(s).hidden=!n;$(s).textContent=n});
+  [['#bVen',ven],['#bCam',cam],['#bNot',nr],['#bCam2',cam],['#bNot2',nr],['#bMore',cam],['#bCot',S.quotes.filter(q=>q.status==='pend').length]].forEach(([s,n])=>{$(s).hidden=!n;$(s).textContent=n});
 }
 let tt;function toast(m){$('#toastT').textContent=m;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),4200)}
 
 /* ---------- eventos ---------- */
-addEventListener('hashchange',()=>{renderAll();scrollTo(0,0)});
+const closeMore=()=>{$('#msheet').hidden=true;$('#moreBtn').setAttribute('aria-expanded','false')};
+addEventListener('hashchange',()=>{closeMore();renderAll();scrollTo(0,0)});
+$('#moreBtn').onclick=e=>{e.stopPropagation();const o=$('#msheet').hidden;$('#msheet').hidden=!o;$('#moreBtn').setAttribute('aria-expanded',String(o))};
+document.addEventListener('click',e=>{if(!e.target.closest('#msheet,#moreBtn'))closeMore()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMore()});
 $('#iq').oninput=$('#icat').onchange=$('#ityp').onchange=()=>renderInv();
 $('#hq').oninput=$('#ht').onchange=()=>renderHist();
 $('#acts').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const keep=W.type&&W.type!=='devolucion'&&b.dataset.a!=='devolucion'?W.item:null;resetW();W.type=b.dataset.a;W.item=keep;if(keep)W.due=at18(1);$('#merr').textContent='';renderMov();$('#scan').focus()};
@@ -792,7 +846,7 @@ function draw(){
     if(p.carry){const ix=X+s*.45,iy=Y-s*.1;cx.fillStyle='#ffdd32';cx.fillRect(ix,iy,s*.45,s*.35);cx.strokeStyle='#ffdd32';cx.strokeRect(ix-4,iy-4,s*.45+8,s*.35+8);
       const t2=(item(p.carry)?.name||'')+(bad?' · SIN REGISTRO':'');const w2=cx.measureText(t2).width+10;const lx=Math.max(4,Math.min(ix,W-w2-4));cx.fillStyle=bad?'#ff3b4f':'#ffdd32';cx.fillRect(lx,iy+s*.45+4,w2,fs+6);cx.fillStyle='#000';cx.fillText(t2,lx+5,iy+s*.45+fs+5)}
   });
-  cx.fillStyle='rgba(0,0,0,.55)';cx.fillRect(0,0,W,fs+14);cx.fillStyle='#fff';cx.fillText('CAM-02 · ALMACÉN PRINCIPAL · DETECCIÓN ACTIVA',10,fs+4);
+  cx.fillStyle='rgba(0,0,0,.55)';cx.fillRect(0,0,W,fs+14);cx.fillStyle='#fff';cx.fillText(W<520?'CAM-02 · ALMACÉN':'CAM-02 · ALMACÉN PRINCIPAL · DETECCIÓN ACTIVA',10,fs+4);
   const ts=new Date().toLocaleTimeString('es-CO');const tw=cx.measureText(ts).width;cx.fillText(ts,W-tw-12,fs+4);
   if(Math.floor(Date.now()/600)%2){cx.fillStyle='#ff3b4f';cx.beginPath();cx.arc(W-tw-24,fs*.65+2,5,0,7);cx.fill()}
 }
