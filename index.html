@@ -42,7 +42,7 @@ nav a{flex:none;color:#d8e8f7;text-decoration:none;padding:0 14px;font-weight:70
 nav a:hover{color:#fff;background:rgba(255,255,255,.07)}nav a.on{color:#fff;border-bottom-color:var(--yel)}
 nav a:focus-visible,.morebtn:focus-visible{outline:3px solid var(--yel);outline-offset:-3px}
 nav svg{width:18px;height:18px;flex:none}nav i{font-style:normal}.ls{display:none}
-.morebtn,.msheet{display:none}
+.morebtn,.msheet{display:none}.morebtn{border:0}.pill i{font-style:normal}
 .badge{background:var(--yel);color:var(--navy);border-radius:99px;font-size:12px;padding:0 7px;line-height:20px;font-weight:800}
 @media(max-width:700px){
   .top{padding:max(8px,env(safe-area-inset-top)) 14px 8px;gap:10px;flex-wrap:nowrap}.top img{height:38px;width:auto}.top .tl{padding-left:10px}.top .tl b{font-size:16px}.top .tl span{display:none}.pill{font-size:11px;padding:3px 10px}
@@ -64,7 +64,7 @@ nav svg{width:18px;height:18px;flex:none}nav i{font-style:normal}.ls{display:non
   <div class="bar0"><div class="top">
     <img src="assets/logo-alcrisa.png" alt="ALCRISA" width="72" height="52">
     <div class="tl"><b>Control de almacén</b><span>Equipos, herramientas, préstamos y salidas</span></div>
-    <span class="pill">Demo · datos de ejemplo</span>
+    <span class="pill"><i class="lf">Demo · datos de ejemplo</i><i class="ls">Demo</i></span>
   </div></div>
   <div class="navb"><nav id="nav" aria-label="Secciones">
     <a href="#panel" class="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span>Inicio</span></a><a href="#movimientos" class="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M17 8v8"/></svg><span>Registrar</span></a><a href="#cotizaciones" class="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l4 4v16H6z"/><path d="M14 2v5h5M12 11v7M14 12.5c-.5-.8-3.5-1-3.5.5s3.5 1 3.5 2.5-3 1.3-3.5.5"/></svg><span><i class="lf">Cotizaciones</i><i class="ls">Cotizar</i></span><span class="badge" id="bCot" hidden></span></a><a href="#prestamos" class="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h13M17 12l4 4-4 4M21 16H8"/></svg><span><i class="lf">¿Quién tiene qué?</i><i class="ls">Préstamos</i></span><span class="badge" id="bVen" hidden></span></a><a href="#inventario" class="nx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><span>Inventario</span></a><a href="#camara" class="nx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h13v10H3zM16 11l5-3v8l-5-3"/></svg><span>Cámara</span><span class="badge" id="bCam" hidden></span></a><a href="#etiquetas" class="nx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Etiquetas</span></a><a href="#notificaciones" class="nx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><span>Avisos</span><span class="badge" id="bNot" hidden></span></a><button type="button" class="morebtn" id="moreBtn" aria-expanded="false" aria-controls="msheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Más</span><span class="badge" id="bMore" hidden></span></button>
@@ -108,15 +108,24 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--skyl)}
 <main class="band"><div class="wrap">
 
 <style>
-.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:20px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:8px 22px;align-items:end;padding:22px 26px 0;margin-bottom:20px;min-height:200px}
-.hero::before,.hero::after{content:"";position:absolute;width:260px;height:260px;transform:rotate(45deg);border-radius:18px}
-.hero::before{background:var(--sky);opacity:.35;right:-90px;top:-150px}.hero::after{background:var(--blue);opacity:.35;right:60px;bottom:-200px}
-.hero img{width:170px;position:relative;z-index:1;margin-bottom:-6px}
-.hero .bub{z-index:1;color:var(--ink);align-self:center;margin-bottom:22px;max-width:680px}
-.hero .bub::before{content:"";position:absolute;left:-12px;bottom:26px;width:20px;height:20px;background:#fff;border-left:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg)}
-.hero h2{font-size:clamp(22px,3vw,30px)}.hero p{margin:6px 0 0;font-size:17px}
-@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr);padding:16px 16px 0;gap:0;min-height:0}.hero .bub{order:-1;margin-bottom:14px}.hero img{width:92px}.hero p{font-size:16px}
-  .hero .bub::before{left:34px;bottom:-12px;border-left:0;border-right:2px solid var(--navy)}
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-radius:22px;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:0 24px;align-items:end;padding:26px 28px 0;margin-bottom:20px}
+.hero::before,.hero::after{content:"";position:absolute;width:280px;height:280px;transform:rotate(45deg);border-radius:22px;pointer-events:none}
+.hero::before{background:var(--sky);opacity:.28;right:-110px;top:-170px}.hero::after{background:var(--blue);opacity:.35;right:40px;bottom:-230px}
+.ht{position:relative;z-index:1;padding-bottom:26px;align-self:center}.ht>*{position:relative;z-index:1}
+.hero h2{color:#fff;font-size:clamp(24px,3.2vw,32px)}.hero .hk{display:inline-block;background:var(--yel);color:var(--navy);font-weight:800;font-size:13px;border-radius:99px;padding:3px 12px;margin-bottom:10px}
+.hero p{margin:8px 0 0;font-size:17px;color:#dcebfa}.hero p b{color:#fff}
+.todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin-top:16px}
+.todo a{display:grid;grid-template-columns:40px minmax(0,1fr) 16px;gap:10px;align-items:center;background:#fff;color:var(--ink);text-decoration:none;border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.25;box-shadow:0 2px 0 rgba(0,0,0,.08);min-height:56px}
+.todo a:hover{background:var(--skyl)}.todo a b{font:700 20px Poppins,sans-serif;color:var(--navy);display:block}
+.todo .ti{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}.todo .ti svg{width:22px;height:22px}
+.todo .ti.bad{background:var(--badbg);color:var(--bad)}.todo .ti.warn{background:var(--warnbg);color:var(--warn)}.todo .ti.ok{background:var(--okbg);color:var(--ok)}.todo .ti.inf{background:#fff4bf;color:#7a5d00}
+.todo .ar{color:var(--mut);font-weight:800}
+.hp{width:200px;position:relative;z-index:1;margin-bottom:-4px;justify-self:center;animation:bob 3.6s ease-in-out infinite;transform-origin:bottom center}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-1.5deg)}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr) 104px;gap:0 10px;padding:18px 16px 16px;border-radius:18px}
+  .ht{display:contents}.hero .hk,.hero h2,.hero p{grid-column:1}.hero .hk{justify-self:start;margin-bottom:6px}.hero h2{font-size:24px}.hero p{font-size:15px;margin-top:6px}
+  .hp{grid-column:2;grid-row:1/span 3;width:104px;align-self:start;margin:0}
+  .todo{grid-column:1/-1;margin-top:14px}.todo a{min-height:52px;padding:8px 10px}.todo a b{font-size:18px}
   #panel .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#panel .kpi{grid-template-columns:minmax(0,1fr);padding:12px}#panel .kpi .i{grid-row:auto;width:36px;height:36px}#panel .kpi .i svg{width:20px;height:20px}#panel .kpi b{font-size:26px}#panel .kpi span{font-size:13px}#panel .kpi:last-child{grid-column:1/-1}}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:20px}
 .kpi{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:var(--sh);border:1px solid var(--line);display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:center}
@@ -146,7 +155,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--skyl)}
 .feed{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px;font-size:15px}.feed li{border-left:4px solid var(--sky);padding-left:10px}.feed li.bad{border-color:var(--bad)}
 </style>
 <section id="panel">
-  <div class="hero"><img src="assets/palcri-hola.png" alt="PALCRI, la mascota de ALCRISA, saludando" width="170" height="172"><div class="bub"><h2 id="hiT">¡Hola! Así va el almacén hoy</h2><p id="hiP"></p></div></div>
+  <div class="hero"><div class="ht"><span class="hk">PALCRI te cuenta</span><h2 id="hiT">¡Hola! Así va el almacén</h2><p id="hiP"></p><div class="todo" id="todo"></div></div><img class="hp" src="assets/palcri-hola.png" alt="PALCRI, la mascota de ALCRISA, saludando" width="200" height="202"></div>
   <div class="kpis" id="kpis"></div>
   <div class="cols">
     <div class="box"><h3>Quién tiene qué ahora</h3><div class="who" id="who"></div></div>
@@ -190,8 +199,12 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--skyl)}
 .stepper button{width:50px;height:50px;border:0;background:var(--skyl);font:700 22px Poppins,sans-serif;color:var(--navy);cursor:pointer}
 .stepper output{min-width:70px;text-align:center;font:700 22px Poppins,sans-serif}
 aside.guide{position:sticky;top:66px}
-@media(max-width:960px){aside.guide{top:auto;bottom:10px;z-index:4;background:#fff;border:2px solid var(--navy);border-radius:18px;padding:10px 12px;box-shadow:0 -6px 24px rgba(0,59,141,.18);display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 10px;align-items:center}
-  aside.guide .pg{display:contents}aside.guide .pg img{width:52px}aside.guide .pg .bub{border:0;padding:0;margin:0;font-size:14px;line-height:1.35}aside.guide .pg .bub::after{display:none}
+.av2{width:58px;height:58px;border-radius:50%;background:var(--navy);display:grid;place-items:center;flex:none;border:3px solid var(--yel);overflow:hidden}.av2 img{width:46px;height:auto}
+.pcara{display:none}
+.tip{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center;background:#fff;border:2px solid var(--navy);border-radius:18px;padding:12px 14px;margin:14px 0;box-shadow:var(--sh);font-weight:600;font-size:15px}
+.tip.ok{border-color:var(--ok)}.tip.ok .av2{border-color:var(--ok)}
+@media(max-width:960px){aside.guide{top:auto;bottom:10px;z-index:4;background:#fff;border:2px solid var(--navy);border-radius:18px;padding:10px 12px;animation:none;box-shadow:0 -6px 24px rgba(0,59,141,.18);display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 10px;align-items:center}
+  aside.guide .pg{display:contents}aside.guide .pfull{display:none}aside.guide .pcara{display:grid;width:52px;height:52px}aside.guide .pcara img{width:42px}aside.guide .pg .bub{border:0;padding:0;margin:0;font-size:14px;line-height:1.35}aside.guide .pg .bub::after{display:none}
   aside.guide .sum{grid-column:1/-1;border:0;padding:0;box-shadow:none;background:none}aside.guide .sum h3,aside.guide .sum dl,aside.guide #sumN{display:none}aside.guide .sum .btn.go{min-height:50px}aside.guide .err{margin:4px 0 0;min-height:0}aside.guide .err:empty{display:none}}
 @media(max-width:700px){aside.guide{bottom:calc(72px + env(safe-area-inset-bottom))}}
 @media(max-width:600px){.step{padding:14px;border-radius:16px}.act{min-height:0;padding:12px 10px}.act .ic{width:38px;height:38px}.act b{font-size:15px}.act span{font-size:13px}
@@ -222,7 +235,7 @@ aside.guide{position:sticky;top:66px}
       <div class="step lock" id="s3"><div class="sh"><span class="sn">3</span><h3 id="s3t">Detalles</h3></div><div id="det"></div></div>
     </div>
     <aside class="guide">
-      <div class="pg"><img id="gImg" src="assets/palcri-piensa.png" alt="PALCRI" width="96" height="98"><div class="bub" id="gTxt">¡Hola! Empecemos: ¿qué vas a hacer?</div></div>
+      <div class="pg"><img id="gImg" class="pfull" src="assets/palcri-piensa.png" alt="PALCRI" width="96" height="98"><span class="av2 pcara"><img id="gCara" src="assets/palcri-cara-hola.png" alt="PALCRI" width="48" height="28"></span><div class="bub" id="gTxt">¡Hola! Empecemos: ¿qué vas a hacer?</div></div>
       <div class="sum"><h3>Resumen</h3><dl id="sumL"></dl><button class="btn go" id="confirm" disabled>Confirmar</button><p class="err" id="merr"></p><p class="mut sm" id="sumN" style="margin:6px 0 0"></p></div>
     </aside>
   </div>
@@ -308,19 +321,19 @@ aside.guide{position:sticky;top:66px}
 @media(max-width:960px){.cq{grid-template-columns:minmax(0,1fr)}}
 .qside{position:sticky;top:66px;max-height:calc(100vh - 82px);overflow:auto;display:grid;gap:8px;padding:2px}
 @media(max-width:960px){.qside{position:static;max-height:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,80%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}.qi{scroll-snap-align:start}}
-@media(max-width:600px){.qside{margin-inline:-14px;padding-inline:14px;scroll-padding-inline:14px}.paper{padding:14px;border-radius:10px}.ph img{height:44px}.ph .nb{text-align:start}.ph .nb b{font-size:19px}
-  .pinfo{grid-template-columns:repeat(2,minmax(0,1fr))}.qg{grid-template-columns:60px minmax(0,1fr)}.qg img{width:60px}.qg .bub{font-size:14px}
+@media(max-width:600px){#newReq{width:100%}.qside{margin-inline:-14px;padding-inline:14px;scroll-padding-inline:14px}#qdet .paper{padding:14px;border-radius:10px}#qdet .ph img{height:44px}#qdet .ph .nb{text-align:start}#qdet .ph .nb b{font-size:19px}
+  #qdet .pinfo{grid-template-columns:repeat(2,minmax(0,1fr))}.qg{grid-template-columns:60px minmax(0,1fr)}.qg img{width:60px}.qg .bub{font-size:14px}
   .qt thead{display:none}.qt tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 36px;gap:6px 8px;padding:12px 0;border-bottom:1px solid var(--line)}
   .qt td{display:block;border:0;padding:0;text-align:start}.qt td.d{grid-column:1/-1;font-weight:700;min-width:0}.qt td.r{grid-column:4;grid-row:2;align-self:end}
   .qt td[data-h]::before{content:attr(data-h);display:block;font-size:12px;color:var(--mut);font-weight:700;margin-bottom:2px}
   .qt td.s{grid-column:1/-1;text-align:right;font-weight:800;color:var(--navy)}.qt td.s::before{content:"Subtotal  ";font-weight:600;color:var(--mut)}
-  .apb{padding:12px;gap:8px}.apb .who2{flex:1 1 100%}.apb #qRej{flex:0 0 auto}.apb #qOk{flex:1 1 0;font-size:15px;min-height:50px;padding:6px 10px}}
-@media(max-width:700px){.apb{bottom:calc(76px + env(safe-area-inset-bottom))}}
+  #qdet .apb{padding:10px 12px;gap:8px;flex-wrap:nowrap;border-radius:18px}#qdet .apt b{font-size:18px}#qdet .apb #qRej{padding:6px 10px;font-size:14px;flex:none}#qdet .apb #qVb{font-size:15px;min-height:48px;padding:6px 12px;flex:none}}
+@media(max-width:700px){#qdet .apb{bottom:calc(74px + env(safe-area-inset-bottom))}}
 .qi{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px;text-align:start;cursor:pointer;font:inherit;color:var(--ink);display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 10px}
 .qi:hover{border-color:var(--blue)}.qi.on{border-color:var(--navy);background:var(--skyl)}
 .chn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;grid-row:span 3}.chn svg{width:22px;height:22px}
 .chn.wa{background:#e2f6e8;color:#128c4a}.chn.mail{background:var(--skyl);color:var(--navy)}
-.qi b{line-height:1.2}.qi p{margin:0;font-size:14px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qi b{line-height:1.2}.qi p{margin:0;font-size:14px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:2.9em;line-height:1.45}
 .qi .meta{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--mut);align-items:center}
 .inm{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--sh)}
 .inm .wb{background:var(--wa);border-radius:2px 14px 14px 14px;padding:10px 14px;margin-top:8px;max-width:600px}
@@ -338,12 +351,17 @@ aside.guide{position:sticky;top:66px}
 .tot .g{font:700 20px Poppins,sans-serif;color:var(--navy);border-top:2px solid var(--navy);padding-top:6px}
 .cond{font-size:13px;color:var(--mut);margin-top:16px;border-top:1px solid var(--line);padding-top:10px}.cond p{margin:2px 0}
 .apb{position:sticky;bottom:10px;background:#fff;border:2px solid var(--navy);border-radius:16px;padding:14px;margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;box-shadow:0 -6px 24px rgba(0,59,141,.14);z-index:2}
-.apb .who2{flex:1 1 260px;display:grid;gap:6px}.apb .who2 b{font-size:14px;color:var(--navy)}
+.apt{flex:1 1 auto;display:grid;line-height:1.15}.apt span{font-size:13px;color:var(--mut);font-weight:700}.apt b{font:700 22px Poppins,sans-serif;color:var(--navy);white-space:nowrap}
+dialog.sheet{width:min(480px,94vw);padding:22px}
+dialog.sheet h3{font-size:21px}.sheet .sl{display:grid;gap:6px;margin:12px 0 16px;background:var(--card);border-radius:14px;padding:12px 14px;font-size:15px}.sheet .sl div{display:flex;justify-content:space-between;gap:10px}.sheet .sl span{color:var(--mut)}
+.sheet .sb{display:flex;gap:10px;margin-top:16px}.sheet .sb .go{flex:1}
+@media(max-width:700px){dialog.sheet{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));animation:up .22s ease-out}}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
 .sentv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
 @media(max-width:640px){.sentv{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="cotizaciones">
-  <div class="head"><div><h2>Cotizaciones</h2><p class="mut">Llegan por WhatsApp o correo, PALCRI arma el borrador con las tarifas y nadie le envía nada al cliente sin el visto bueno del personal.</p></div><button class="btn pri" id="newReq">Simular solicitud nueva</button></div>
+  <div class="head"><div><h2>Cotizaciones</h2><p class="mut">Llegan por WhatsApp o correo, PALCRI arma el borrador con las tarifas y nadie le envía nada al cliente sin el visto bueno del personal.</p></div><button class="btn pri" id="newReq">+ Simular solicitud nueva</button></div>
   <div class="cq">
     <div class="qside" id="qlist"></div>
     <div id="qdet"></div>
@@ -405,7 +423,7 @@ dialog{border:0;border-radius:18px;padding:20px;width:min(560px,94vw);background
 dialog::backdrop{background:rgba(0,30,80,.45)}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .toast{position:fixed;right:16px;bottom:16px;left:16px;margin-left:auto;max-width:440px;background:var(--navy);color:#fff;border-left:6px solid var(--yel);border-radius:14px;padding:12px 16px;transform:translateY(160%);transition:transform .25s;z-index:9;display:flex;gap:10px;align-items:center;font-weight:600}
-.toast img{width:44px;flex:none}.toast.on{transform:none}
+.toast .av2 img{width:36px}.toast.on{transform:none}
 @media(max-width:700px){.toast{bottom:calc(84px + env(safe-area-inset-bottom));right:10px;left:10px;font-size:15px}}
 </style>
 <dialog id="dlg"><form class="f" id="itf" method="dialog">
@@ -418,7 +436,10 @@ dialog::backdrop{background:rgba(0,30,80,.45)}
   <label>Unidad<input id="dUnit" value="und"></label>
   <div class="tools"><button class="btn" value="cancel" formnovalidate>Cancelar</button><button class="btn pri" id="dSave" value="ok">Guardar</button></div>
 </form></dialog>
-<div class="toast" id="toast" role="status"><img src="assets/palcri-feliz.png" alt="" width="44" height="45"><span id="toastT"></span></div>
+<dialog id="apDlg" class="sheet" aria-labelledby="apT"><div class="tip" style="margin:0 0 12px"><span class="av2"><img src="assets/palcri-cara-piensa.png" alt="PALCRI" width="46" height="27"></span><div>Antes de enviar, confirma quién da el visto bueno. Queda registrado con la hora.</div></div>
+  <h3 id="apT">Visto bueno</h3><div class="sl" id="apL"></div><b style="color:var(--navy);font-size:15px">¿Quién aprueba?</b><div class="chips" id="apC" style="margin-top:8px"></div>
+  <div class="sb"><button type="button" class="btn" id="apX">Cancelar</button><button type="button" class="btn go" id="apOk" disabled>Aprobar y enviar</button></div></dialog>
+<div class="toast" id="toast" role="status"><span class="av2" style="width:46px;height:46px"><img src="assets/palcri-cara-feliz.png" alt="" width="36" height="21"></span><span id="toastT"></span></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
 <script>
@@ -468,6 +489,7 @@ const ICO={
   'Repuestos':sv('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'),
   'Consumibles':sv('<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>'),
   alerta:sv('<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>'),
+  doc:sv('<path d="M6 2h9l4 4v16H6z"/><path d="M14 2v5h5M9 13h6M9 17h6"/>'),
   caja:sv('<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>'),
   cam:sv('<path d="M3 7h13v10H3zM16 11l5-3v8l-5-3"/>')};
 const CCOL={'Plantas eléctricas':['#fff4bf','#7a5d00'],'Compresores':['#e2f1fb','#1d6ea3'],'Soldadura':['#ffe7d6','#b4530b'],'Iluminación':['#fff4bf','#7a5d00'],'Herramienta':['#e3ebf8','#003b8d'],'Repuestos':['#edf0f4','#4a5568'],'Consumibles':['#e3f5ea','#17763f']};
@@ -552,8 +574,10 @@ function renderPanel(){
   const A=active(),ven=A.filter(l=>l.due<now()),eqOut=A.filter(l=>item(l.item).tipo==='e').reduce((a,l)=>a+l.qty,0),toolOut=A.filter(l=>item(l.item).tipo==='h').reduce((a,l)=>a+l.qty,0);
   const low=S.items.filter(i=>i.tipo==='c'&&i.qty<=i.min),cam=S.cam.filter(c=>!c.matched&&!c.fixed);
   const h=new Date().getHours();$('#hiT').textContent=(h<12?'¡Buenos días!':h<19?'¡Buenas tardes!':'¡Buenas noches!')+' Así va el almacén';
-  const todo=[];if(ven.length)todo.push(`<b>${ven.length} préstamo${ven.length>1?'s':''} vencido${ven.length>1?'s':''}</b>`);if(cam.length)todo.push(`<b>${cam.length} salida${cam.length>1?'s':''} sin registrar</b> que vio la cámara`);if(low.length)todo.push(`<b>${low.length} ítem${low.length>1?'s':''}</b> por pedir`);const qp=S.quotes.filter(q=>q.status==='pend').length;if(qp)todo.push(`<b>${qp} cotizaci${qp>1?'ones':'ón'}</b> esperando visto bueno`);
-  $('#hiP').innerHTML=`Hay ${eqOut} equipos en obra o alquiler y ${toolOut} herramientas prestadas. `+(todo.length?`Para revisar hoy: ${todo.join(', ')}.`:'Todo está en orden.');
+  const qp=S.quotes.filter(q=>q.status==='pend').length;
+  const todo=[[ven.length,ven.length===1?'préstamo vencido':'préstamos vencidos','prestamos','bad','alerta'],[cam.length,cam.length===1?'salida sin registrar (cámara)':'salidas sin registrar (cámara)','camara','bad','cam'],[qp,qp===1?'cotización por aprobar':'cotizaciones por aprobar','cotizaciones','inf','doc'],[low.length,low.length===1?'ítem por pedir':'ítems por pedir','inventario','warn','caja']].filter(t=>t[0]);
+  $('#hiP').innerHTML=`Hay <b>${eqOut} equipos</b> en obra o alquiler y <b>${toolOut} herramientas</b> prestadas. `+(todo.length?'Esto es lo que hay que revisar hoy:':'Todo está en orden. ¡Buen trabajo!');
+  $('#todo').innerHTML=todo.map(([n,l,hs,c,ic])=>`<a href="#${hs}"><span class="ti ${c}">${ICO[ic]}</span><span><b>${n}</b>${l}</span><span class="ar">›</span></a>`).join('');
   $('#kpis').innerHTML=[[eqOut,'equipos en obra o alquiler','','Plantas eléctricas'],[toolOut,'herramientas prestadas','','Herramienta'],[ven.length,'préstamos vencidos',ven.length?'bad':'','alerta'],[low.length,'ítems bajo el mínimo',low.length?'warn':'','caja'],[cam.length,'salidas sin registro (cámara)',cam.length?'bad':'','cam']].map(([v,l,c,ic])=>`<div class="kpi ${c}"><span class="i">${ICO[ic]}</span><b>${v}</b><span>${l}</span></div>`).join('');
   const by={};A.forEach(l=>(by[l.emp]=by[l.emp]||[]).push(l));
   const score=ls=>ls.filter(l=>l.due<now()).length*1000+ls.filter(l=>l.due-now()<D).length*10+ls.length;
@@ -618,8 +642,8 @@ function renderDet(){
 }
 function renderSum(){
   const it=item(W.item),l=S.loans.find(x=>x.id===W.loan),ret=it&&it.tipo!=='c';
-  if(W.done){$('#gImg').src='assets/palcri-feliz.png';$('#gTxt').innerHTML=W.done;$('#sumL').innerHTML='';$('#confirm').disabled=false;$('#confirm').textContent='Registrar otro';$('#sumN').textContent='';return}
-  $('#gImg').src=W.type?'assets/palcri-piensa.png':'assets/palcri-hola.png';
+  if(W.done){$('#gImg').src='assets/palcri-feliz.png';$('#gCara').src='assets/palcri-cara-feliz.png';$('#gTxt').innerHTML=W.done;$('#sumL').innerHTML='';$('#confirm').disabled=false;$('#confirm').textContent='Registrar otro';$('#sumN').textContent='';return}
+  $('#gImg').src=W.type?'assets/palcri-piensa.png':'assets/palcri-hola.png';$('#gCara').src=W.type?'assets/palcri-cara-piensa.png':'assets/palcri-cara-hola.png';
   const tip=!W.type?'¡Hola! Soy PALCRI. Empecemos: ¿qué vas a hacer?':W.type==='devolucion'&&!W.loan?'Escanea el código o toca lo que están devolviendo.':!W.item&&!W.loan?'Ahora escanea el código del equipo, o búscalo y tócalo.':(W.type==='salida'||W.type==='prestamo')&&!W.emp?'¿Quién se lo lleva? Toca su nombre.':(W.type==='salida'||W.type==='prestamo')&&ret&&!W.due?'¿Para cuándo debe volver?':'¡Todo listo! Revisa el resumen y confirma.';
   $('#gTxt').textContent=tip;
   const row=(k,v)=>`<div><dt>${k}</dt><dd class="${v?'':'empty'}">${v?esc(v):'Falta'}</dd></div>`;
@@ -682,7 +706,7 @@ function renderNotif(){
 }
 let nF='all',nShow=12;
 /* ---------- Cotizaciones ---------- */
-let selQ=null;const qAp={};
+let selQ=null;
 const ICH={wa:sv('<path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/>'),mail:sv('<path d="M3 5h18v14H3z"/><path d="m3 6 9 7 9-7"/>')};
 const QST={pend:['Por aprobar','warn'],sent:['Enviada','ok'],rej:['Descartada','mut']};
 function renderQuotes(){
@@ -690,13 +714,13 @@ function renderQuotes(){
   $('#qlist').innerHTML=S.quotes.map(q=>`<button type="button" class="qi ${q.id===selQ?'on':''}" data-qs="${q.id}"><span class="chn ${q.ch}">${ICH[q.ch]}</span><b>${esc(q.client)}</b><p>${esc(q.msg)}</p><span class="meta"><span class="st ${QST[q.status][1]}">${QST[q.status][0]}</span><span>${ago(q.t)} · ${cop(qTot(q).t)}</span></span></button>`).join('')||'<p class="mut">No hay solicitudes.</p>';
   const q=S.quotes.find(x=>x.id===selQ),d=$('#qdet');if(!q){d.innerHTML='';return}
   const pend=q.status==='pend',T=qTot(q),via=q.ch==='wa'?'WhatsApp':'correo',to=q.ch==='wa'?'+'+q.phone:q.email;
-  const pal=pend?['palcri-piensa','Leí el mensaje y armé esta cotización con las tarifas. Revisa cantidades y días, ajusta lo que haga falta y dale visto bueno. <b>No se envía nada sin tu aprobación.</b>']:q.status==='sent'?['palcri-feliz',`Enviada por ${via} a ${esc(q.contact)} ${ago(q.sentAt)}. La aprobó <b>${esc(q.ap)}</b>.`]:['palcri-piensa','Esta solicitud se descartó y no se le envió nada al cliente.'];
+  const pal=pend?['palcri-cara-piensa','Leí el mensaje y armé esta cotización con las tarifas. Revisa cantidades y días, ajusta lo que haga falta y dale visto bueno. <b>No se envía nada sin tu aprobación.</b>']:q.status==='sent'?['palcri-cara-feliz',`Enviada por ${via} a ${esc(q.contact)} ${ago(q.sentAt)}. La aprobó <b>${esc(q.ap)}</b>.`]:['palcri-cara-piensa','Esta solicitud se descartó y no se le envió nada al cliente.'];
   const rows=q.lines.map((l,i)=>pend?`<tr><td class="d">${esc(l.d)}</td><td class="c" data-h="Cant."><input type="number" min="1" value="${l.q}" data-l="${i}" data-f="q" aria-label="Cantidad"></td><td class="dy" data-h="Días">${l.u==='día'?`<input type="number" min="1" value="${l.days}" data-l="${i}" data-f="days" aria-label="Días">`:'<span class="mut sm">'+esc(l.u)+'</span>'}</td><td class="p" data-h="Valor unit."><input type="number" min="0" step="1000" value="${l.p}" data-l="${i}" data-f="p" aria-label="Precio unitario"></td><td class="num s" id="ls${i}">${cop(lineSub(l))}</td><td class="r"><button type="button" class="x" data-dl="${i}" aria-label="Quitar línea">×</button></td></tr>`
     :`<tr><td class="d">${esc(l.d)}</td><td class="num c" data-h="Cant.">${l.q}</td><td class="num dy" data-h="Días">${l.u==='día'?l.days+' días':esc(l.u)}</td><td class="num p" data-h="Valor unit.">${cop(l.p)}</td><td class="num s">${cop(lineSub(l))}</td><td class="r"></td></tr>`).join('');
   const venc=new Date(q.t);venc.setDate(venc.getDate()+15);
   const waTxt=encodeURIComponent(`Hola ${q.contact}, le comparte ALCRISA S.A.S. la cotización ${q.num}: ${q.lines.map(l=>`${l.q} × ${l.d}${l.days?' ('+l.days+' días)':''}`).join('; ')}. Total con IVA: ${cop(T.t)}. Válida hasta ${venc.toLocaleDateString('es-CO')}. ¡Quedamos atentos!`);
   d.innerHTML=`<div class="inm"><span class="mut sm">${q.ch==='wa'?'WhatsApp':'Correo'} de <b>${esc(q.contact)}</b> · ${esc(q.client)} · ${ago(q.t)}</span><div class="${q.ch==='wa'?'wb':'mb'}">${esc(q.msg)}</div></div>
-  <div class="qg"><img src="assets/${pal[0]}.png" alt="PALCRI" width="84" height="86"><div class="bub">${pal[1]}</div></div>
+  <div class="tip ${q.status==='sent'?'ok':''}"><span class="av2"><img src="assets/${pal[0]}.png" alt="PALCRI" width="46" height="27"></span><div>${pal[1]}</div></div>
   <div class="paper">
     <div class="ph"><img src="assets/logo-alcrisa.png" alt="ALCRISA" width="80" height="58"><div class="nb"><b>Cotización ${esc(q.num)}</b><span>${new Date(q.t).toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})} · válida hasta ${venc.toLocaleDateString('es-CO',{day:'numeric',month:'long'})}</span></div></div>
     <div class="pinfo"><div><span>Cliente</span><b>${esc(q.client)}</b></div><div><span>Contacto</span><b>${esc(q.contact)}</b></div><div><span>${q.ch==='wa'?'WhatsApp':'Correo'}</span><b>${esc(to)}</b></div><div><span>Lugar del servicio</span><b>${esc(q.city)}</b></div></div>
@@ -705,10 +729,10 @@ function renderQuotes(){
     <div class="tot"><div><span>Subtotal</span><b id="qS">${cop(T.s)}</b></div><div><span>IVA 19 %</span><b id="qI">${cop(T.iva)}</b></div><div class="g"><span>Total</span><span id="qT">${cop(T.t)}</span></div></div>
     <div class="cond"><p>Combustible y operador no incluidos salvo que aparezcan en la cotización. Forma de pago: 50 % para separar el equipo y el saldo contra entrega.</p><p>ALCRISA S.A.S. · Cra 123 # 13c-21, Parqueadero industrial El Dormilón, Int C7, Fontibón, Bogotá · 312 448 1890 · comercial@alcrisasas.com</p><p><b>Tarifas de ejemplo para el demo.</b></p></div>
   </div>
-  ${pend?`<div class="apb"><div class="who2"><b>¿Quién da el visto bueno?</b><div class="chips">${APPROVERS.map(a=>`<button type="button" class="chip ${qAp[q.id]===a?'on':''}" data-ap="${esc(a)}">${esc(a)}</button>`).join('')}</div></div><button class="btn" id="qRej">Descartar</button><button class="btn go" id="qOk" ${qAp[q.id]?'':'disabled'}>Aprobar y enviar por ${via}</button></div>`:''}
+  ${pend?`<div class="apb"><div class="apt"><span>Total con IVA</span><b id="qT2">${cop(T.t)}</b></div><button class="btn" id="qRej">Descartar</button><button class="btn go" id="qVb">Dar visto bueno</button></div>`:''}
   ${q.status==='sent'?`<div class="sentv">${q.ch==='wa'?`<div class="wa"><span class="sm">Enviado a ${esc(to)}</span><br>${decodeURIComponent(waTxt).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}<br><a href="https://wa.me/${esc(q.phone)}?text=${waTxt}" target="_blank" rel="noopener">Abrir en WhatsApp</a></div>`:`<div class="mail"><span class="mut sm">Para: ${esc(to)} · CC: dueño</span><b>Cotización ${esc(q.num)} · ALCRISA S.A.S.</b>Buen día, ${esc(q.contact)}. Adjuntamos la cotización solicitada por un total de ${cop(T.t)} IVA incluido. Quedamos atentos.</div>`}<div class="mail"><span class="mut sm">Registro</span><b>Aprobada por ${esc(q.ap)}</b>${fmt(q.sentAt)} · PDF ${esc(q.num)}.pdf adjunto</div></div>`:''}`;
 }
-function updTot(){const q=S.quotes.find(x=>x.id===selQ),T=qTot(q);q.lines.forEach((l,i)=>{const e=$('#ls'+i);if(e)e.textContent=cop(lineSub(l))});$('#qS').textContent=cop(T.s);$('#qI').textContent=cop(T.iva);$('#qT').textContent=cop(T.t);save()}
+function updTot(){const q=S.quotes.find(x=>x.id===selQ),T=qTot(q);q.lines.forEach((l,i)=>{const e=$('#ls'+i);if(e)e.textContent=cop(lineSub(l))});$('#qS').textContent=cop(T.s);$('#qI').textContent=cop(T.iva);$('#qT').textContent=cop(T.t);if($('#qT2'))$('#qT2').textContent=cop(T.t);save()}
 function drawBarcodes(){
   $$('svg[data-bc]').forEach(s=>{try{JsBarcode(s,s.dataset.bc,{format:'CODE128',height:+s.dataset.h||40,width:1.6,fontSize:13,margin:0,background:'#ffffff',lineColor:'#111111'})}catch(e){s.outerHTML=`<span class="code">${esc(s.dataset.bc)}</span>`}});
 }
@@ -791,11 +815,20 @@ $('#qdet').oninput=e=>{const t=e.target;if(t.dataset.l==null)return;const q=S.qu
 $('#qdet').onchange=e=>{if(e.target.id!=='qAdd'||e.target.value==='')return;const p=PRICE[+e.target.value],q=S.quotes.find(x=>x.id===selQ);q.lines.push({d:p[0],u:p[1],q:1,days:p[1]==='día'?(q.lines.find(l=>l.days)?.days||1):null,p:p[2]});save();renderQuotes()};
 $('#qdet').onclick=e=>{const q=S.quotes.find(x=>x.id===selQ);if(!q)return;const b=e.target.closest('button');if(!b)return;
   if(b.dataset.dl){q.lines.splice(+b.dataset.dl,1);save();renderQuotes()}
-  if(b.dataset.ap){qAp[q.id]=b.dataset.ap;renderQuotes()}
   if(b.id==='qRej'){q.status='rej';save();renderAll();toast('Cotización descartada. No se le envió nada al cliente.')}
-  if(b.id==='qOk'){if(!q.lines.length){toast('Agrega al menos una línea antes de enviar.');return}q.status='sent';q.ap=qAp[q.id];q.sentAt=now();
-    notify('cotizacion',`Cotización ${q.num} enviada a ${q.client}`,`${q.ap} aprobó y envió por ${q.ch==='wa'?'WhatsApp':'correo'} la cotización por ${cop(qTot(q).t)} IVA incluido.`);
-    save();renderAll();toast(`Cotización ${q.num} aprobada y enviada por ${q.ch==='wa'?'WhatsApp':'correo'} (simulado).`)}};
+  if(b.id==='qVb'){if(!q.lines.length){toast('Agrega al menos una línea antes de enviar.');return}openAp(q)}};
+let apSel=null;
+function openAp(q){apSel=null;const via=q.ch==='wa'?'WhatsApp':'correo';
+  $('#apT').textContent=`Visto bueno · ${q.num}`;
+  $('#apL').innerHTML=`<div><span>Cliente</span><b>${esc(q.client)}</b></div><div><span>Se envía por</span><b>${via}</b></div><div><span>A</span><b>${esc(q.ch==='wa'?'+'+q.phone:q.email)}</b></div><div><span>Total con IVA</span><b>${cop(qTot(q).t)}</b></div>`;
+  $('#apC').innerHTML=APPROVERS.map(a=>`<button type="button" class="chip" data-ap="${esc(a)}">${esc(a)}</button>`).join('');
+  $('#apOk').disabled=true;$('#apOk').textContent=`Aprobar y enviar por ${via}`;$('#apDlg').showModal()}
+$('#apC').onclick=e=>{const b=e.target.closest('[data-ap]');if(!b)return;apSel=b.dataset.ap;$$('#apC .chip').forEach(c=>c.classList.toggle('on',c===b));$('#apOk').disabled=false};
+$('#apX').onclick=()=>$('#apDlg').close();
+$('#apDlg').addEventListener('click',e=>{if(e.target===$('#apDlg'))$('#apDlg').close()});
+$('#apOk').onclick=()=>{const q=S.quotes.find(x=>x.id===selQ);if(!q||!apSel)return;q.status='sent';q.ap=apSel;q.sentAt=now();$('#apDlg').close();
+  notify('cotizacion',`Cotización ${q.num} enviada a ${q.client}`,`${q.ap} aprobó y envió por ${q.ch==='wa'?'WhatsApp':'correo'} la cotización por ${cop(qTot(q).t)} IVA incluido.`);
+  save();renderAll();scrollTo({top:0,behavior:'smooth'});toast(`Cotización ${q.num} aprobada y enviada por ${q.ch==='wa'?'WhatsApp':'correo'} (simulado).`)};
 $('#newReq').onclick=()=>{S.qi=((S.qi||0)+1)%TPL.length;const q=newQuote(S.qi,now());selQ=q.id;save();renderAll();toast(`Llegó una solicitud por ${q.ch==='wa'?'WhatsApp':'correo'} de ${q.client}. PALCRI ya armó el borrador.`)};
 $('#reset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}seed();save();resetW();renderAll();toast('Datos del demo reiniciados')};
 
